@@ -1,0 +1,22 @@
+---
+- name: Ensure admin user exists
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    groups: wheel
+    append: true
+    shell: /bin/bash
+    create_home: true
+
+- name: Allow wheel user sudo without password
+  ansible.builtin.copy:
+    dest: /etc/sudoers.d/wheel-nopasswd
+    content: "%wheel ALL=(ALL) NOPASSWD: ALL\n"
+    owner: root
+    group: root
+    mode: '0440'
+    validate: "visudo -cf %s"
+
+- name: Install admin SSH key
+  ansible.builtin.authorized_key:
+    user: "{{ admin_user }}"
+    key: "{{ admin_pubkey }}"

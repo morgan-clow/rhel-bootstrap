@@ -1,0 +1,9 @@
+Port {{ ssh_port }}
+Protocol 2
+PermitRootLogin no
+passwordAuthentication no
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding no
+AllowUsers {{ admin_user }}
+Subsystem sftp /usr/libexec/openssh/sftp-server

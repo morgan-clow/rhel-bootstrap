@@ -1,0 +1,9 @@
+---
+- name: RHEL Bootstrap Baseline
+  hosts: linux
+  become: true
+  roles:
+    - bootstrap
+    - rsyslog
+    - firewall
+    - ssh_hardening

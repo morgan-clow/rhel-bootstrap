@@ -1,0 +1,7 @@
+[linux]
+node1
+node2
+node3
+
+[linux:vars]
+ansible_user=admin

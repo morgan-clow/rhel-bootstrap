@@ -1,0 +1,11 @@
+---
+- name: Install rsyslog
+  ansible.builtin.package:
+    name: rsyslog
+    state: present
+
+- name: Ensure rsyslog is active and enabled
+  ansible.builtin.service:
+    name: rsyslog
+    state: started
+    enabled: true
