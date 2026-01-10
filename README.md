@@ -34,8 +34,7 @@ rhel-bootstrap/
 │ └── lab/
 │    ── inventory
 │ └── group_vars/
-│   └── all/
-│     └── main.yml
+│     └── linux.yml
 └── roles/
 ├── bootstrap/
 │ └── tasks/
@@ -69,7 +68,7 @@ rhel-bootstrap/
 
 Primary variables live in:
 
-`inventories/lab/group_vars/all/main.yml`
+`inventories/lab/group_vars/linux.yml`
 
 Common variables:
 - `admin_user` (final admin account Ansible creates/manages)
@@ -94,9 +93,9 @@ ansible-playbook site.yml
 
 After confirming the admin key was installed successfully:
 
-1. Update inventory to connect as the final admin user:
+1. Update linux.yml to connect as the final admin user:
 
-`inventories/lab/inventory`
+`inventories/lab/group_vars/linux.yml`
 
 2. Run again
 
