@@ -1,5 +1,0 @@
-admin_user: admin
-admin_pubkey: "{{ lookup('file', 'files/admin.pub') }}"
-
-ssh_port: 22
- 
